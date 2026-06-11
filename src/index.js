@@ -15,5 +15,15 @@ searchBtn.addEventListener("click", () => {
     showTodayTemp(city);
     showTodayConditions(city);
     showNextDaysInfo(city);
-})
+});
+
+switchBtn.addEventListener("change", () => {
+    let city = searchBar.value;
+    clearContainer();
+    if (switchBtn.checked) {
+        showAdditionalInfo(city);
+    } else {
+        showNextDaysInfo(city);
+    }
+});
 
