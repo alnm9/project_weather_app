@@ -13,12 +13,12 @@ async function loadData(url) {
         const response = await fetch(url);
         return response.json();
     } catch (err) {
+        alert(err);
         console.log(err);
     }
 };
 
 
-//get temperature,conditions
 
 async function showTodayTemp(location) {
     const tempObj = await loadData(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/today?unitGroup=metric&key=8YHDBNNZAQQHR9HM62ZB4FGC4&contentType=json&elements=tempmax,tempmin,temp`);
@@ -27,8 +27,8 @@ async function showTodayTemp(location) {
     const currentTemp = document.querySelector("#currentTemp");
     const minMaxTemp = document.querySelector("#minMaxTemp");
 
-    currentTemp.textContent = `Current: ${tempObj.currentConditions.temp}°C`;
-    minMaxTemp.textContent = `${tempObj.days[0].tempmin}°C - ${tempObj.days[0].tempmax}°C`;
+    currentTemp.textContent = `Current: ${Math.round(tempObj.currentConditions.temp)}°C`;
+    minMaxTemp.textContent = `${Math.round(tempObj.days[0].tempmin)}°C - ${Math.round(tempObj.days[0].tempmax)}°C`;
 
 }
 
@@ -40,21 +40,20 @@ async function showTodayConditions(location) {
 
     const addressInfo = document.querySelector("#address");
     const conditionsInfo = document.querySelector("#conditions");
-    //const conditionsImg = document.querySelector("#conditionsImg");
+    const todayIcon = document.querySelector("#todayIcon");
 
 
     addressInfo.textContent = conditionsObj.address;
     conditionsInfo.textContent = conditionsObj.currentConditions.conditions;
 
     let imgName = conditionsObj.currentConditions.icon;
-    // let imgUrl = await import(`/assets/icons/${imgName}.png`);
-    // conditionsImg.src = imgUrl;
+    const imgUrl = await import(`./assets/icons/${imgName}.svg`, { with: { type: "svg" }, });
+    todayIcon.src = imgUrl.default;
 
 }
 
 
 
-//get data for the two side shit
 
 async function showAdditionalInfo(location) {
 
@@ -93,9 +92,28 @@ async function showNextDaysInfo(location) {
 
 
     for (let i = 1; i <= 5; i++) {
+        const dayDiv = document.createElement("div");
         const day = document.createElement("p");
-        day.textContent = `${format((daysObj.days[i].datetime), "EEEE")}: ${daysObj.days[i].tempmin}°C - ${daysObj.days[i].tempmax}°C`;
-        daysContainer.append(day);
+        const dayIcon = document.createElement("img");
+        const minTemp = document.createElement("p");
+        const maxTemp = document.createElement("p");
+        const tempBar = document.createElement("span");
+
+        dayDiv.classList = "dayDiv";
+        dayIcon.classList = "dayIcon";
+        tempBar.classList = "tempBar";
+
+
+        day.textContent = `${format((daysObj.days[i].datetime), "EEEE")}`;
+        minTemp.textContent = `${Math.round(daysObj.days[i].tempmin)}°C`;
+        maxTemp.textContent = `${Math.round(daysObj.days[i].tempmax)}°C`;
+
+        let iconName = daysObj.days[i].icon;
+        const iconObj = await import(`./assets/icons/${iconName}.svg`, { with: { type: "svg" }, });
+        dayIcon.src = iconObj.default;
+
+        dayDiv.append(day, dayIcon, minTemp, tempBar, maxTemp);
+        daysContainer.append(dayDiv);
 
     }
 
