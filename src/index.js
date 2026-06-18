@@ -1,29 +1,36 @@
 import "./styles.css";
-import { showTodayTemp, showTodayConditions, showAdditionalInfo, showNextDaysInfo, clearContainer } from "./fetchFunc.js";
+import { showTodayTemp, showTodayConditions, showAdditionalInfo, showNextDaysInfo } from "./fetchFunc.js";
+import { clearContainer, getSearchLocation } from "./helperFunc.js";
 
 
-const searchBar = document.querySelector("#searchBar");
-const searchBtn = document.querySelector("#searchBtn");
+const countryBar = document.querySelector("#country");
+const cityBar = document.querySelector("#city");
 const switchBtn = document.querySelector("#switchInput");
+const form = document.querySelector("form");
 
 
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
 
-searchBtn.addEventListener("click", () => {
-    let city = searchBar.value;
+    let city = cityBar.value;
+    let country = countryBar.value;
+    let location = getSearchLocation(country, city);
+
     switchBtn.checked = false;
     clearContainer();
-    showTodayTemp(city);
-    showTodayConditions(city);
-    showNextDaysInfo(city);
-});
+    showTodayTemp(location);
+    showTodayConditions(location);
+    showNextDaysInfo(location);
+})
+
 
 switchBtn.addEventListener("change", () => {
-    let city = searchBar.value;
+    const location = document.querySelector("#address").textContent;
     clearContainer();
     if (switchBtn.checked) {
-        showAdditionalInfo(city);
+        showAdditionalInfo(location);
     } else {
-        showNextDaysInfo(city);
+        showNextDaysInfo(location);
     }
 });
 
