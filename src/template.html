@@ -10,24 +10,38 @@
 <body>
 
     <div id="searchContainer">
-        <input id="searchBar" type="text">
-        <button id="searchBtn">Search</button>
+
+        <form>
+            <div>
+                <label for="country">Country</label>
+                <input id="country" type="text" required>
+            </div>
+            <div>
+                <label for="city">City</label>
+                <input id="city" type="text" required>
+            </div>
+            <button type="submit" id="searchBtn">Search</button>
+        </form>
+
     </div>
 
     <div id="content">
 
-        <div id="condContainer">
-            <h1>City</h2>
-                <p id="address"></p>
+        <div class="todayContainer">
+            <h1 id="address">City</h1>
+            <div id="condContainer">
+                <!-- <p ></p> -->
                 <p id="conditions"></p>
                 <img id="todayIcon" src="" alt="">
+            </div>
+
+            <div id="tempContainer">
+                <h1 id="currentTemp">Temperature</h1>
+                <!-- <p ></p> -->
+                <p id="minMaxTemp"></p>
+            </div>
         </div>
 
-        <div id="tempContainer">
-            <h1>Temperature</h2>
-                <p id="currentTemp"></p>
-                <p id="minMaxTemp"></p>
-        </div>
 
         <div id="moreInfoContainer">
             <h2>Additional Information</h2>
