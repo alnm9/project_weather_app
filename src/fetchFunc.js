@@ -1,12 +1,5 @@
 import { format } from "date-fns";
 
-function clearContainer() {
-    const infoContainer = document.querySelector("#infoContainer");
-
-    while (infoContainer.firstChild) {
-        infoContainer.removeChild(infoContainer.firstChild);
-    }
-}
 
 async function loadData(url) {
     try {
@@ -27,7 +20,7 @@ async function showTodayTemp(location) {
     const currentTemp = document.querySelector("#currentTemp");
     const minMaxTemp = document.querySelector("#minMaxTemp");
 
-    currentTemp.textContent = `Current: ${Math.round(tempObj.currentConditions.temp)}°C`;
+    currentTemp.textContent = `${Math.round(tempObj.currentConditions.temp)}°C`;
     minMaxTemp.textContent = `${Math.round(tempObj.days[0].tempmin)}°C - ${Math.round(tempObj.days[0].tempmax)}°C`;
 
 }
@@ -121,4 +114,4 @@ async function showNextDaysInfo(location) {
 
 }
 
-export { showTodayConditions, showTodayTemp, showAdditionalInfo, showNextDaysInfo, clearContainer }
+export { showTodayConditions, showTodayTemp, showAdditionalInfo, showNextDaysInfo }
