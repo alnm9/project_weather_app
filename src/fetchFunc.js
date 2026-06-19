@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { appendInfoDiv } from "./helperFunc.js";
 
 
 async function loadData(url) {
@@ -54,22 +55,16 @@ async function showAdditionalInfo(location) {
 
 
     const infoContainer = document.querySelector("#infoContainer");
-    const addInfoContainer = document.createElement("div");
-    const feelslikeTemp = document.createElement("p");
-    const humidityInfo = document.createElement("p");
-    const pressureInfo = document.createElement("p");
+    const additionalInfoContainer = document.createElement("div");
+
+    additionalInfoContainer.classList = "additionalInfo1";
+
+    appendInfoDiv("Feels Like:", `${addObj.currentConditions.feelslike}°C`, additionalInfoContainer);
+    appendInfoDiv("Humidity:", `${addObj.currentConditions.humidity}`, additionalInfoContainer);
+    appendInfoDiv("Pressure:", `${addObj.currentConditions.pressure}`, additionalInfoContainer);
 
 
-
-    feelslikeTemp.textContent = `Feels Like: ${addObj.currentConditions.feelslike}°C`;
-    humidityInfo.textContent = `Humidity: ${addObj.currentConditions.humidity}`;
-    pressureInfo.textContent = `Pressure: ${addObj.currentConditions.pressure}`;
-
-
-    addInfoContainer.classList = "additionalInfo";
-
-    addInfoContainer.append(feelslikeTemp, humidityInfo, pressureInfo);
-    infoContainer.append(addInfoContainer);
+    infoContainer.append(additionalInfoContainer);
 
 }
 
@@ -80,7 +75,7 @@ async function showNextDaysInfo(location) {
 
     const infoContainer = document.querySelector("#infoContainer");
     const daysContainer = document.createElement("div");
-    daysContainer.classList = "daysContainer";
+    daysContainer.classList = "additionalInfo2";
 
 
 
