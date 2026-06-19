@@ -21,3 +21,14 @@ export function getSearchLocation(countryName, cityName) {
 
     return `${countryName}, ${cityName}`;
 };
+
+export function appendInfoDiv(info1, info2, appendContainer) {
+    const div = document.createElement("div");
+    const h3 = document.createElement("h3");
+    const p = document.createElement("p");
+    h3.textContent = info1;
+    p.textContent = info2;
+    div.classList = "infoDataDiv";
+    div.append(h3, p);
+    appendContainer.append(div);
+}
