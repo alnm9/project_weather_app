@@ -20,7 +20,7 @@ form.addEventListener("submit", (e) => {
     clearContainer();
     showTodayTemp(location);
     showTodayConditions(location);
-    showNextDaysInfo(location);
+    showAdditionalInfo(location);
 })
 
 
@@ -28,9 +28,9 @@ switchBtn.addEventListener("change", () => {
     const location = document.querySelector("#address").textContent;
     clearContainer();
     if (switchBtn.checked) {
-        showAdditionalInfo(location);
-    } else {
         showNextDaysInfo(location);
+    } else {
+        showAdditionalInfo(location);
     }
 });
 
