@@ -11,11 +11,11 @@ export function getSearchLocation(countryName, cityName) {
     const name2 = cityName.split(" ");
 
     countryName = name1.map((word) => {
-        return word[0].toUpperCase() + word.slice(1)
+        return word[0].toUpperCase() + word.slice(1).toLowerCase();
     }).join(" ");
 
     cityName = name2.map((word) => {
-        return word[0].toUpperCase() + word.slice(1);
+        return word[0].toUpperCase() + word.slice(1).toLowerCase();
     }).join(" ");
 
 
