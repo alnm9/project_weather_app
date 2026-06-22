@@ -86,11 +86,12 @@ async function showNextDaysInfo(location) {
         const minTemp = document.createElement("p");
         const maxTemp = document.createElement("p");
         const tempBar = document.createElement("span");
+        const dayTempDiv = document.createElement("div");
 
         dayDiv.classList = "dayDiv";
         dayIcon.classList = "dayIcon";
         tempBar.classList = "tempBar";
-
+        dayTempDiv.classList = "dayTempDiv";
 
         day.textContent = `${format((daysObj.days[i].datetime), "EEEE")}`;
         minTemp.textContent = `${Math.round(daysObj.days[i].tempmin)}°C`;
@@ -100,7 +101,8 @@ async function showNextDaysInfo(location) {
         const iconObj = await import(`./assets/icons/${iconName}.svg`, { with: { type: "svg" }, });
         dayIcon.src = iconObj.default;
 
-        dayDiv.append(day, dayIcon, minTemp, tempBar, maxTemp);
+        dayTempDiv.append(minTemp, tempBar, maxTemp);
+        dayDiv.append(day, dayIcon, dayTempDiv);
         daysContainer.append(dayDiv);
 
     }
