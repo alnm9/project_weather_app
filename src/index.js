@@ -1,5 +1,6 @@
 import "./styles.css";
-import { showTodayTemp, showTodayConditions, showAdditionalInfo, showNextDaysInfo } from "./fetchFunc.js";
+
+import { showContent, switchContent } from "./fetchFunc.js";
 import { clearContainer, getSearchLocation } from "./helperFunc.js";
 
 
@@ -9,8 +10,10 @@ const switchBtn = document.querySelector("#switchInput");
 const form = document.querySelector("form");
 
 
+
 form.addEventListener("submit", (e) => {
     e.preventDefault();
+
 
     let city = cityBar.value;
     let country = countryBar.value;
@@ -18,19 +21,14 @@ form.addEventListener("submit", (e) => {
 
     switchBtn.checked = false;
     clearContainer();
-    showTodayTemp(location);
-    showTodayConditions(location);
-    showAdditionalInfo(location);
+    showContent(location);
 })
-
 
 switchBtn.addEventListener("change", () => {
     const location = document.querySelector("#address").textContent;
     clearContainer();
-    if (switchBtn.checked) {
-        showNextDaysInfo(location);
-    } else {
-        showAdditionalInfo(location);
-    }
+    switchContent(location, switchBtn);
 });
+
+
 
