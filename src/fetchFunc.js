@@ -16,18 +16,30 @@ async function loadContent(location) {
     const additionalInfo = await loadData(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/today/next5days?unitGroup=metric&key=8YHDBNNZAQQHR9HM62ZB4FGC4&contentType=json&elements=feelslike,humidity,pressure`);
 
     return Promise.all([todayTemp, todayConditions, additionalInfo]);
-}
+};
 
 
 async function showContent(location) {
+    const loadingElement = document.querySelector(".loader");
+    const content = document.querySelector("#content");
+
+    content.style.display = "none";
+    loadingElement.style.display = "block";
 
     await loadContent(location).then((values) => {
-        showTodayTemp(values[0]);
-        showTodayConditions(values[1]);
-        showAdditionalInfo(values[2]);
+        setTimeout(() => {
+            showTodayTemp(values[0]);
+            showTodayConditions(values[1]);
+            showAdditionalInfo(values[2]);
+
+            loadingElement.style.display = "none";
+            content.style.display = "flex";
+        }, 650);
     });
 
-}
+
+
+};
 
 async function switchContent(location, switcher) {
 
@@ -39,6 +51,6 @@ async function switchContent(location, switcher) {
         const additionalInfo = await loadData(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/today/next5days?unitGroup=metric&key=8YHDBNNZAQQHR9HM62ZB4FGC4&contentType=json&elements=feelslike,humidity,pressure`);
         showAdditionalInfo(additionalInfo);
     }
-}
+};
 
 export { loadData, loadContent, showContent, switchContent }
