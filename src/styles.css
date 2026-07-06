@@ -1,3 +1,11 @@
+:root {
+    --background-content-color: rgba(255, 255, 255, 0.452);
+    --outline-color: rgba(81, 0, 156, 0.664);
+    --content-outline: 3px solid var(--outline-color);
+    --searchBtn-color: rgba(203, 157, 102, 0.295);
+    --infoDiv-color: rgba(59, 0, 114, 0.699);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -8,78 +16,86 @@ body {
     height: 100vh;
     display: flex;
     flex-direction: column;
-    /* justify-content: center; */
     align-items: center;
     padding-top: 80px;
-    gap: 25px;
+    gap: 10vh;
+    background: no-repeat url("./assets/images/pexels-clouds-1840568.jpg");
+    background-size: cover;
+
 }
 
 #searchContainer {
     display: flex;
     align-items: center;
-    margin: 70px 0;
+    gap: 15px;
 }
 
-#city,
-#country {
+label {
+    font-size: clamp(1.4rem, 2vh, 1.8rem);
+    margin-right: 0.3vw;
+}
+
+#searchContainer input {
     box-sizing: border-box;
-
-    width: 300px;
-    height: 30px;
-    font-size: 22px;
-    padding: 5px 8px;
+    width: min(300px, 13.2vw);
+    height: min(33px, 3vh);
+    font-size: clamp(1.3rem, 1.8vh, 1.8rem);
+    padding: 0 0.5em;
     margin-right: 25px;
+    border-radius: 8px;
+    border: none;
+    outline: 1px rgb(138, 138, 138) solid;
 }
+
+#searchContainer input:focus,
+#searchContainer input:hover {
+    outline: 2px var(--outline-color) solid;
+
+}
+
 
 #searchBtn {
-
-    padding: 5px 10px;
-    font-size: 18px;
+    padding: 0.5em 1em;
+    border: 1px solid rgb(84, 57, 102);
+    background-color: rgb(203, 157, 102, 0.295);
+    font-size: clamp(1rem, 1.5vh, 1.5rem);
+    border-radius: 2rem;
+    font-weight: bold;
+    color: rgba(0, 0, 0, 0.76);
 }
 
-/* #contentContainer {
-    box-sizing: border-box;
-
-    width: 1000px;
-    height: 650px;
-    margin: auto;
-} */
-
-.loader {
-    border: 10px solid lightgray;
-    border-top: 10px solid violet;
-    border-radius: 50%;
-    width: 70px;
-    height: 70px;
-    animation: spin 2s linear infinite;
+#searchBtn:hover {
+    background-color: rgba(203, 157, 102, 0.637);
+    cursor: pointer;
+    transition:
+        background-color 0.2s;
 }
-
-@keyframes spin {
-    0% {
-        transform: rotate(0deg);
-    }
-
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
 
 #welcomeMessage {
-    margin-top: 150px;
-    font-size: 25px;
-    font-weight: bold;
+
+    box-sizing: border-box;
+    width: 55%;
+    height: 55%;
+    text-align: center;
+    background-color: var(--background-content-color);
+    outline: var(--content-outline);
+    padding-top: 150px;
+}
+
+#welcomeMessage h2 {
+    margin-top: 50px;
 }
 
 #content {
     box-sizing: border-box;
-    width: 55%;
-    height: 55%;
+    width: max(55%, 1250px);
+    height: max(55%, 600px);
     display: flex;
     justify-content: space-evenly;
     align-items: center;
-    background-color: rgb(132, 132, 255);
+    background-color: var(--background-content-color);
     gap: 15px;
+    outline: var(--content-outline);
 
 }
 
@@ -97,11 +113,10 @@ h1 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: 1fr 2fr;
-    column-gap: 180px;
+    column-gap: 7vw;
     row-gap: 120px;
     margin-top: -100px;
     align-items: start;
-    /* background-color: burlywood; */
 
 }
 
@@ -109,6 +124,7 @@ h1 {
     font-size: 3.5vh;
     grid-column: 1/-1;
     grid-row: 1/2;
+    letter-spacing: 0.2rem;
 }
 
 #condContainer {
@@ -119,27 +135,28 @@ h1 {
 }
 
 #conditions {
-    font-size: 20px;
+    font-size: clamp(1.2rem, 1.65vh, 1.5rem);
     font-weight: bold;
 }
 
-#tempContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: center;
-
+#currentTemp {
+    font-size: clamp(2rem, 2.8vh, 2.4rem);
 }
 
 #minMaxTemp {
-    font-size: 18px;
+    text-align: center;
+    margin-top: 1rem;
+    font-size: clamp(1.1rem, 1.5vh, 1.3rem);
 }
 
 #infoContainer {
-    width: 500px;
-    height: 500px;
-    background-color: rgba(255, 218, 172, 0.308);
+    width: min(520px, 22vw);
+    height: min(520px, 47vh);
+    background-color: rgba(202, 154, 122, 0.295);
+    outline: 2px solid rgba(38, 2, 71, 0.76);
+
 }
+
 
 #additionalContent {
     display: flex;
@@ -149,7 +166,9 @@ h1 {
     gap: 15px;
 }
 
-
+#additionalContent h2 {
+    font-size: clamp(1.3rem, 1.9vh, 1.8rem);
+}
 
 .additionalInfo1,
 .additionalInfo2 {
@@ -168,17 +187,17 @@ h1 {
 .infoDataDiv {
     box-sizing: border-box;
 
-    width: 150px;
-    height: 170px;
+    width: max(135px, 12vh);
+    height: max(165px, 14vh);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 20px;
 
-    border: 3px rgb(3, 28, 170) solid;
+    border: 3px var(--infoDiv-color) solid;
     border-radius: 50%;
-    outline: 2px rgba(3, 28, 170, 0.534) dotted;
+    outline: 2px var(--infoDiv-color) dotted;
 }
 
 .infoDataDiv:last-child {
@@ -204,13 +223,13 @@ h1 {
 }
 
 #todayIcon {
-    width: 100px;
-    height: 100px;
+    width: max(70px, 8vh);
+    height: max(70px, 8vh);
 }
 
 .dayIcon {
-    width: 50px;
-    height: 50px;
+    width: max(40px, 4vh);
+    height: max(40px, 4vh);
 }
 
 .dayDiv {
@@ -225,17 +244,17 @@ h1 {
 .dayDiv>p {
     width: 70px;
     font-weight: bold;
-    font-size: 18px;
+    font-size: clamp(1.1rem, 1.5vh, 1.4rem);
 
 }
 
 
 .tempBar {
-    width: 90px;
-    height: 15px;
+    width: max(80px, 7vh);
+    height: max(15px, 1.2vh);
     border: 1px rgb(0, 0, 0) solid;
     border-radius: 20px;
-    background: linear-gradient(to right, rgb(74, 131, 255), rgb(255, 185, 80));
+    background: linear-gradient(to right, rgb(74, 131, 255), rgb(255, 190, 12));
 }
 
 .dayTempDiv {
@@ -245,7 +264,7 @@ h1 {
 }
 
 .dayTempDiv p {
-    font-size: 18px;
+    font-size: clamp(1rem, 1.4vh, 1.3rem);
 }
 
 
@@ -254,8 +273,8 @@ h1 {
 .switchBtn {
     position: relative;
     display: inline-block;
-    width: 60px;
-    height: 34px;
+    width: 53px;
+    height: 27px;
 }
 
 .switchBtn input {
@@ -279,8 +298,8 @@ h1 {
 .slider:before {
     position: absolute;
     content: "";
-    height: 26px;
-    width: 26px;
+    height: 19px;
+    width: 19px;
     left: 4px;
     bottom: 4px;
     background-color: white;
@@ -289,10 +308,35 @@ h1 {
 }
 
 input+.slider {
-    background-color: rgb(10, 144, 161);
+    background-color: var(--outline-color);
+    opacity: 0.88;
+}
+
+input+.slider:hover {
+    opacity: 1;
 }
 
 input:checked+.slider:before {
     transform: translateX(26px);
 
+}
+
+.loader {
+    border: 10px solid lightgray;
+    border-top: 10px solid var(--outline-color);
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    animation: spin 2s linear infinite;
+    margin-top: 200px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
