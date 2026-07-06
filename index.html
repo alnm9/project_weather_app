@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+<script defer src="main.js"></script></head>
+
+<body>
+
+    <div>
+
+        <form id="searchContainer">
+            <div>
+                <label for="country">Country</label>
+                <input id="country" type="text" required>
+            </div>
+            <div>
+                <label for="city">City</label>
+                <input id="city" type="text" required>
+            </div>
+            <button type="submit" id="searchBtn">Search</button>
+        </form>
+
+    </div>
+
+    <div class="loader" style="display: none"></div>
+
+    <div id="welcomeMessage">
+        <h1>Welcome to Weather App!</h1>
+        <h2>Input your location and check for weather in your area!</h2>
+    </div>
+
+    <div id="content" style="display: none">
+
+        <div class="todayContainer">
+            <h1 id="address">City</h1>
+            <div id="condContainer">
+                <!-- <p ></p> -->
+                <p id="conditions"></p>
+                <img id="todayIcon" src="" alt="">
+            </div>
+
+            <div id="tempContainer">
+                <h1 id="currentTemp">Temperature</h1>
+                <!-- <p ></p> -->
+                <p id="minMaxTemp"></p>
+            </div>
+        </div>
+
+
+        <div id="additionalContent">
+            <h2>Additional Information</h2>
+            <div id="infoContainer"></div>
+
+            <label class="switchBtn">
+                <input id="switchInput" type="checkbox">
+                <span class="slider"></span>
+            </label>
+
+        </div>
+
+
+</body>
+
+</html>
