@@ -8,12 +8,12 @@ const countryBar = document.querySelector("#country");
 const cityBar = document.querySelector("#city");
 const switchBtn = document.querySelector("#switchInput");
 const form = document.querySelector("form");
-
+const introContent = document.querySelector("#welcomeMessage");
 
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
-
+    introContent.style.display = "none";
 
     let city = cityBar.value;
     let country = countryBar.value;
